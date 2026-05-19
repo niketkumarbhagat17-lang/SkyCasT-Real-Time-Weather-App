@@ -1,0 +1,85 @@
+.sun-times {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 20px 30px;
+    margin-top: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.5s ease;
+}
+
+.sun-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 24px;
+    border-radius: 20px;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.sun-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.sun-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+.sun-card h4 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.sun-status {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px 25px;
+    border-radius: 30px;
+    min-width: 130px;
+    transition: all 0.3s ease;
+}
+
+.sun-status p {
+    color: white;
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+@keyframes sunGlow {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+    }
+}
+
+.sun-status svg {
+    animation: sunGlow 3s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .sun-times {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .sun-card {
+        width: 100%;
+        justify-content: center;
+    }
+    .sun-status {
+        width: 100%;
+    }
+}

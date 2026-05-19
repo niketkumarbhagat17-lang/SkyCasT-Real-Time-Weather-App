@@ -1,0 +1,385 @@
+/* VoiceSearch.css - Complete Styles */
+
+
+/* Container */
+
+.voice-search-container {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+
+/* Main Voice Button */
+
+.voice-btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Voice Button Hover */
+
+.voice-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.25));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Voice Button Active/Listening State */
+
+.voice-btn.listening {
+    background: linear-gradient(135deg, #ff4444, #ff6666);
+    animation: pulseMic 1.5s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+}
+
+
+/* Mic Icon Animation when Listening */
+
+.voice-btn.listening svg {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+
+/* Listening Status Text */
+
+.listening-status {
+    text-align: center;
+    color: white;
+    padding: 12px 24px;
+    margin: 10px auto 20px;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+    border-radius: 60px;
+    width: fit-content;
+    animation: pulseText 1s infinite;
+    font-weight: 500;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Listening Wave Animation */
+
+.listening-status::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: #ff4444;
+    border-radius: 50%;
+    display: inline-block;
+    animation: wave 1s ease-in-out infinite;
+}
+
+
+/* Voice Error Banner */
+
+.voice-error-banner {
+    text-align: center;
+    color: #ffe0e0;
+    padding: 10px 20px;
+    margin: 10px auto 20px;
+    background: linear-gradient(135deg, rgba(255, 68, 68, 0.8), rgba(255, 100, 100, 0.8));
+    border-radius: 60px;
+    width: fit-content;
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: shakeError 0.3s ease;
+}
+
+
+/* Tooltip */
+
+.voice-btn {
+    position: relative;
+}
+
+.voice-btn::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    margin-bottom: 8px;
+    font-weight: normal;
+    z-index: 100;
+}
+
+.voice-btn:hover::before {
+    opacity: 1;
+}
+
+
+/* Animations */
+
+@keyframes pulseMic {
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+    }
+}
+
+@keyframes pulseText {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(10deg);
+    }
+    75% {
+        transform: rotate(-10deg);
+    }
+}
+
+@keyframes shakeError {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes wave {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+
+/* Voice Ripple Effect */
+
+.voice-btn.listening::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 1s ease-out infinite;
+    border-radius: 60px;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .voice-btn {
+        padding: 12px 20px;
+        font-size: 13px;
+        width: 100%;
+        justify-content: center;
+    }
+    .listening-status {
+        font-size: 12px;
+        padding: 10px 18px;
+    }
+    .voice-error-banner {
+        font-size: 11px;
+        padding: 8px 16px;
+    }
+    .voice-btn::before {
+        display: none;
+    }
+}
+
+
+/* Dark Mode Support */
+
+@media (prefers-color-scheme: dark) {
+    .voice-btn {
+        background: linear-gradient(135deg, rgba(50, 50, 50, 0.8), rgba(30, 30, 30, 0.8));
+    }
+    .voice-btn:hover {
+        background: linear-gradient(135deg, rgba(70, 70, 70, 0.9), rgba(50, 50, 50, 0.9));
+    }
+    .listening-status {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+    }
+}
+
+
+/* Voice Search Popup Modal (Optional) */
+
+.voice-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 20, 0.9));
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 30px 40px;
+    text-align: center;
+    z-index: 1000;
+    animation: fadeInUp 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.voice-popup h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.voice-popup .mic-icon {
+    animation: pulseMic 1.5s infinite;
+    margin: 20px 0;
+}
+
+.voice-popup .status-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.voice-popup .cancel-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+
+/* Supported Browsers Note */
+
+.voice-supported-note {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+    text-align: center;
+}
+
+
+/* Voice Waveform Animation (Advanced) */
+
+.voice-waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 15px;
+}
+
+.voice-waveform span {
+    width: 4px;
+    height: 20px;
+    background: white;
+    border-radius: 2px;
+    animation: waveform 0.8s ease-in-out infinite;
+}
+
+.voice-waveform span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.voice-waveform span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.voice-waveform span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.voice-waveform span:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.voice-waveform span:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes waveform {
+    0%,
+    100% {
+        height: 20px;
+    }
+    50% {
+        height: 40px;
+    }
+}

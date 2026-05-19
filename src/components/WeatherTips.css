@@ -1,0 +1,90 @@
+.weather-tips {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08));
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 25px;
+    margin-top: 25px;
+    animation: fadeInUp 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.weather-tips h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tip-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 14px 20px;
+    border-radius: 18px;
+    color: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.tip-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(8px);
+}
+
+.tip-card svg {
+    flex-shrink: 0;
+    animation: iconPop 0.3s ease;
+}
+
+.tip-card span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+@keyframes iconPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* Different tip colors */
+
+.tip-card:nth-child(1) svg {
+    color: #FFD700;
+}
+
+.tip-card:nth-child(2) svg {
+    color: #87CEEB;
+}
+
+.tip-card:nth-child(3) svg {
+    color: #98FB98;
+}
+
+@media (max-width: 768px) {
+    .weather-tips {
+        padding: 18px;
+    }
+    .tip-card {
+        padding: 12px 15px;
+    }
+    .tip-card span {
+        font-size: 0.8rem;
+    }
+}
